@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14121c">
+  <title>مدار | اتاق تمرکز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%23ccafff'/%3E%3Cg transform='rotate(-32 24 24)' stroke='%232d193f' fill='none' stroke-width='2.5'%3E%3Ccircle cx='24' cy='24' r='10'/%3E%3Cellipse cx='24' cy='24' rx='20' ry='5'/%3E%3C/g%3E%3C/svg%3E">
+  <style>
+:root{color-scheme:dark;--bg:#14121c;--panel:#211e2b;--line:#3b3547;--text:#f7f1fa;--muted:#bbb2c9;--lilac:#d4b8ff;--ring1:#d9bdff;--ring2:#ab8ce4;--accent:#d2b4fa;--ink:#2a173d;font:15px/1.65 "Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 88% 0,#27203155,transparent 46%),var(--bg);min-height:100vh;font-family:iransansx,Vazirmatn,tahoma}
+body[data-phase="short"]{--ring1:#bcf2dc;--ring2:#75b9a8;--accent:#addecf;--ink:#19382e}
+body[data-phase="long"]{--ring1:#ffcfb9;--ring2:#dc9aad;--accent:#efbfac;--ink:#3b2423}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+button,input{touch-action:manipulation}
+button{transition:background-color .16s,transform .16s,color .16s}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:2px solid #ddc1ff;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{width:min(1080px,calc(100% - 64px));margin:auto}
+.top,.brand,.top-actions,.date,.title-group,.card-head,.controls,.cycle,.cycle>span,.cycle-right,.goal-label,.goal-label>span,.sound-setting,.sound-setting>span,.confirm-actions,footer,footer>span{display:flex;align-items:center;gap:10px}
+.top,.card-head,.cycle,.goal-label,.sound-setting,footer{justify-content:space-between}
+.top{height:78px}
+.brand{gap:12px}.brand b{font-size:29px;line-height:1;letter-spacing:-1.5px}
+.logo{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--lilac);color:#34213e;box-shadow:inset 0 0 0 1px #fff3}
+.logo svg{width:30px;height:30px}.brand-divider{height:18px;width:1px;background:var(--line)}.brand-sub,.date{color:var(--muted);font-size:13px}.date{gap:7px}.top-actions{gap:18px}
+.icon-button,.add,.task-check,.task-undo{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);background:#ffffff05;border-radius:13px;color:#d5cddd}
+.icon-button:hover,.task-check:hover,.task-undo:hover{background:#ffffff12}.top .icon-button{border-radius:50%}
+i[data-icon],span[data-icon]:not(.logo){display:inline-flex;align-items:center;justify-content:center;font-style:normal;flex:none}svg.ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.logo svg.ico{width:31px;height:31px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:174px;display:flex;align-items:center;border:1px solid #51445d;border-radius:23px;background:linear-gradient(100deg,#2d2941,#24202f 72%);margin-bottom:20px}
+.space-art{position:absolute;z-index:-2;left:0;top:0;width:69%;height:100%;object-fit:cover;object-position:32% 51%;mask-image:linear-gradient(to right,#000 0 77%,transparent 100%)}
+.hero-copy{padding:23px 34px}.hero-tag{color:#ecd4bc!important;display:inline-flex;align-items:center;gap:8px}.hero-tag i{width:6px;height:6px;border-radius:50%;background:#e6c6aa;box-shadow:0 0 8px #eccfa34f}
+h1,h2,p{margin:0}.hero h1{font-size:clamp(34px,4vw,55px);line-height:1.4;letter-spacing:-.055em;margin:2px 0 1px}.hero h1 span{color:#d5b4f6}.hero p{font-size:15px;color:#e2d9e8}.eyebrow,.hero-coords{font:600 10px/1.4 Consolas,"Courier New",monospace;letter-spacing:.12em;direction:ltr;color:#b4a7c6;white-space:nowrap}.hero-coords{position:absolute;left:20px;bottom:12px;font-size:8px;opacity:.84}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.card{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:21px;padding:21px 24px}
+.card-head{gap:9px}.card-head h2{font-size:19px;letter-spacing:-.035em;line-height:1.5}.title-group{gap:10px}.heading-icon{height:32px;width:32px;background:#332a41;color:var(--lilac);border-radius:10px}.card-head .eyebrow{font-size:9px}
+.timer-card{display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 47%,#3b2f4e44,transparent 59%),var(--panel);padding-bottom:0}.timer-card>.card-head{align-self:stretch}
+.modes{margin:17px auto 0;display:flex;padding:4px;border:1px solid #393342;border-radius:13px;background:#18161f;width:min(100%,370px)}
+.modes button{flex:1;padding:6px 3px;min-height:35px;background:transparent;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}.modes button:hover{color:#fff}.modes button[aria-pressed="true"]{background:#473a54;color:#ead8ff;box-shadow:0 1px 4px #0003}
+body[data-phase="short"] .modes button[aria-pressed="true"]{background:#324941;color:#c9efdf}body[data-phase="long"] .modes button[aria-pressed="true"]{background:#4a383c;color:#ffe0cb}
+.dial{width:min(100%,247px);aspect-ratio:1;display:grid;place-items:center;position:relative;margin:10px 0 8px}.dial>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.dial-copy{display:flex;flex-direction:column;align-items:center;justify-content:center}.dial-copy .eyebrow{font-size:9px;letter-spacing:.19em;color:var(--accent)}#clock{font:550 clamp(44px,5.5vw,62px)/1.23 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.065em;padding-right:.055em;color:#fbf6ff}
+.phase-state{display:flex;align-items:center;gap:6px;font-size:12px;color:#c9bed4}.phase-state i{width:6px;height:6px;background:var(--accent);border-radius:100%}body[data-running="true"] .phase-state i{animation:pulse 2.4s ease-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}}
+.controls{justify-content:center}.primary,.secondary{min-height:45px;padding:8px 24px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:11px;font-weight:700}.primary{background:var(--accent);color:var(--ink)}.primary:hover,.add:hover{filter:brightness(1.07)}.secondary{background:#332d3d;border:1px solid var(--line)}#toggle{min-width:165px}#toggle .ico{width:17px}.focus-caption{font-size:12px;color:var(--muted);text-align:center;margin:9px 0 14px;max-width:100%;overflow-wrap:anywhere}.cycle{margin-top:auto;padding:12px 0;border-top:1px solid var(--line);width:100%;font-size:12px;color:var(--muted)}.cycle .ico,.goal-label .ico,.date .ico{width:15px;height:15px}.cycle-right{gap:8px}.cycle-right b,.goal-label b{font-weight:500;color:#dfd3ec}.cycle-dots{display:flex;gap:4px}.cycle-dots i{width:8px;height:8px;border-radius:50%;border:1px solid #81738f}.cycle-dots .filled{background:var(--lilac);border-color:var(--lilac)}.cycle-dots .current{border-color:var(--lilac);box-shadow:inset 0 0 0 1px var(--lilac)}
+.side{display:flex;flex-direction:column;gap:18px}.tasks-card{flex:1.1}.stats-card{flex:1}.tasks-card .heading-icon{color:#f1b89f;background:#493533}.stats-card .heading-icon{color:#a4d5c2;background:#2c3c39}
+.task-entry{display:flex;align-items:center;background:#191720;border:1px solid #443a4e;border-radius:13px;margin:18px 0 10px;padding:3px 6px;gap:6px}.task-entry:focus-within{border-color:var(--lilac)}.task-entry input{min-width:0;flex:1;background:none;border:0;outline:none;padding:8px 6px;line-height:1.5}.task-entry input:focus-visible{outline:none}.task-entry input::placeholder{color:#b6aabd;font-size:13px}.add{width:42px;height:40px;border:0;background:transparent;color:var(--lilac)}.add .ico{background:#48374f;border-radius:8px;padding:3px;width:27px;height:27px}
+#queue-empty{display:flex;align-items:center;gap:13px;padding:13px 4px 5px}.empty-graphic{width:44px;height:44px;display:grid;place-items:center;border:1px dashed #675570;border-radius:50%;color:#b89ac8}.empty-graphic .ico{width:23px;height:23px}#queue-empty b{font-size:14px;font-weight:600}#queue-empty p{font-size:12px;color:var(--muted);margin-top:3px}
+#task-list{list-style:none;padding:0;margin:0;max-height:225px;overflow-y:auto;scrollbar-color:#675570 transparent}.task-row{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);min-height:46px}.task-row:last-child{border-bottom:0}.task-check,.task-undo{height:43px;width:37px;background:transparent;border:none;color:var(--muted)}.task-check .ico{width:18px}.task-choose{min-height:43px;flex:1;min-width:0;border:0;background:transparent;color:var(--text);text-align:start;padding:5px;overflow-wrap:anywhere;line-height:1.6}.task-choose[aria-pressed="true"]{color:var(--lilac)}.task-choose:disabled{text-decoration:line-through;color:#a499ad;cursor:default}.task-label{font-size:10px;color:var(--lilac);white-space:nowrap}
+.stat-numbers{display:grid;grid-template-columns:1fr 1fr;margin:18px 0;background:#ffffff03;border:1px solid #3a3344;border-radius:12px;padding:11px 0}.stat-numbers>div{display:flex;flex-direction:column;gap:3px;align-items:center}.stat-numbers>div+div{border-inline-start:1px solid var(--line)}.stat-numbers strong{font-size:30px;line-height:1.15;color:#e0cbf6}.stat-numbers>div+div strong{color:#f4c3a7}.stat-numbers span,.goal-label{font-size:12px;color:var(--muted)}.goal-label>span{gap:6px}.goal-track{background:#393341;height:6px;border-radius:4px;overflow:hidden;margin-top:9px}.goal-track i{display:block;height:100%;background:linear-gradient(90deg,#9b82c7,#d5b7ed);border-radius:inherit;width:0}
+footer{padding:17px 3px 20px;color:#a89eaf;font-size:11px}footer .eyebrow{font-size:8px;letter-spacing:.15em}.foot-dot{width:6px;height:6px;border-radius:50%;background:#9bc7b5}
+dialog{width:min(440px,calc(100% - 28px));border:1px solid #61516d;border-radius:21px;background:#25202d;color:var(--text);padding:23px;max-height:calc(100dvh - 36px);overflow:auto;box-shadow:0 26px 95px #07050999}dialog::backdrop{background:#0b0914be;backdrop-filter:blur(4px)}dialog .form-note{font-size:13px;color:var(--muted);margin:15px 0;line-height:1.9}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.settings-grid label{display:grid;gap:5px;font-size:13px}.settings-grid input{width:100%;border:1px solid #504458;background:#19151f;border-radius:10px;min-height:44px;padding:5px 11px;direction:ltr;text-align:center}.sound-setting{padding:14px 0;margin:11px 0;border-block:1px solid var(--line);font-size:14px}.sound-setting input{accent-color:var(--lilac);width:20px;height:20px}.wide{width:100%}.confirm-actions{flex-wrap:wrap}#notice{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;width:max-content;max-width:92vw;padding:10px 18px;color:var(--text);background:#382e43;border:1px solid #7d638f;border-radius:13px;font-size:13px;box-shadow:0 7px 24px #0004;pointer-events:none}#notice:empty{display:none}
+@media(min-width:1400px){.top{height:86px}.hero{min-height:190px}.dial{width:265px;margin-block:16px}.card{padding-inline:28px}}
+@media(max-width:760px){.shell{width:calc(100% - 32px)}.dashboard{gap:12px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.side{gap:12px}.card{padding-inline:16px}.hero-copy{padding-inline:22px}.hero p{font-size:13px}.card-head .eyebrow{font-size:8px}}
+@media(max-width:640px){.shell{width:min(calc(100% - 26px),500px)}.top{height:64px}.brand{gap:8px}.brand b{font-size:24px}.brand-sub,.brand-divider{display:none}.top-actions{gap:11px}.date{font-size:11px}.logo{width:33px;height:33px;border-radius:10px}.hero{min-height:126px;border-radius:18px;margin-bottom:12px}.hero-copy{padding:14px 16px;width:65%}.hero h1{font-size:33px}.hero p{max-width:21ch;line-height:1.7;font-size:12px}.hero-tag{font-size:8px}.space-art{width:53%;object-position:34% 49%;mask-image:linear-gradient(to right,#000 0 63%,transparent 100%)}.hero-coords{font-size:6px;left:8px;bottom:8px}.dashboard{grid-template-columns:1fr}.card{padding:16px;border-radius:17px}.timer-card{padding-bottom:0}.card-head h2{font-size:18px}.modes{margin-top:13px}.modes button{min-height:38px}.dial{width:218px;margin:5px 0}#clock{font-size:54px}.focus-caption{margin:7px 0 10px}.side{gap:12px}.controls .icon-button,.add,.task-check{min-width:44px;min-height:44px}.cycle{padding:10px 0}.tasks-card,.stats-card{min-height:0}.task-entry input,.settings-grid input{font-size:16px}footer{padding:16px 1px}.task-entry{margin-top:14px}}
+@media(max-width:350px){.date .ico{display:none}.card-head .eyebrow{font-size:7px}.hero-copy{width:72%}.hero h1{font-size:29px}.modes button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="brand"><span class="logo" data-icon="planet"></span><b>مدار</b><span class="brand-divider"></span><span class="brand-sub">استودیوی تمرکز</span></div>
+      <div class="top-actions"><span class="date"><i data-icon="calendar"></i><span id="date"></span></span><button class="icon-button" type="button" id="settings-open" aria-label="تنظیمات" title="تنظیمات"><i data-icon="sliders"></i></button></div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NDAgMjM1IiBmaWxsPSJub25lIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiPjxzdG9wIHN0b3AtY29sb3I9IiMyOTI2NDIiLz48c3RvcCBvZmZzZXQ9Ii40NiIgc3RvcC1jb2xvcj0iIzM3MzA0ZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI0MjAyZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBzdG9wLWNvbG9yPSIjOTc3Y2JkIiBzdG9wLW9wYWNpdHk9Ii4zNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzY1NTQ3NyIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9Im1vb24iIGN4PSIuMjciIGN5PSIuMTYiIHI9Ii45MiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZTJiZSIvPjxzdG9wIG9mZnNldD0iLjI3IiBzdG9wLWNvbG9yPSIjZWRiZGFjIi8+PHN0b3Agb2Zmc2V0PSIuNTQiIHN0b3AtY29sb3I9IiNjMDhmYTYiLz48c3RvcCBvZmZzZXQ9Ii43NyIgc3RvcC1jb2xvcj0iIzg0NmU5NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ2M2Q1YyIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJyaWJib24iIHgxPSIwIiB5MT0iMCIgeDI9Ii45IiB5Mj0iLjgiPjxzdG9wIHN0b3AtY29sb3I9IiNiZWEzY2UiLz48c3RvcCBvZmZzZXQ9Ii4zNSIgc3RvcC1jb2xvcj0iI2M2YThiYSIvPjxzdG9wIG9mZnNldD0iLjU2IiBzdG9wLWNvbG9yPSIjZmZlMGJhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTU5NGJkIi8+PC9saW5lYXJHcmFkaWVudD4KICA8cGF0dGVybiBpZD0ic3RhcnMiIHdpZHRoPSIxNTEiIGhlaWdodD0iMTAzIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48ZyBmaWxsPSIjZTJkNWVkIj48Y2lyY2xlIGN4PSIxOCIgY3k9IjMzIiByPSIuOCIvPjxjaXJjbGUgY3g9IjEwMSIgY3k9IjcxIiByPSIxIi8+PGNpcmNsZSBjeD0iOTciIGN5PSIxNCIgcj0iLjY1Ii8+PGNpcmNsZSBjeD0iNTgiIGN5PSI4OSIgcj0iLjU1Ii8+PGNpcmNsZSBjeD0iMTQyIiBjeT0iNTkiIHI9Ii41Ii8+PGNpcmNsZSBjeD0iNDIiIGN5PSIxMSIgcj0iLjQ1Ii8+PC9nPjwvcGF0dGVybj4KICA8cGF0dGVybiBpZD0icHJpbnQiIHdpZHRoPSIzLjgiIGhlaWdodD0iMy44IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoLTE4KSI+PGNpcmNsZSBjeD0iMS4zIiBjeT0iMS4zIiByPSIuNjUiIGZpbGw9IiM0NTNiNTUiIG9wYWNpdHk9Ii40Ii8+PC9wYXR0ZXJuPgogIDxjbGlwUGF0aCBpZD0iZGlzYyI+PGNpcmNsZSBjeD0iMjY0IiBjeT0iMTI2IiByPSI3NyIvPjwvY2xpcFBhdGg+CjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDc0MHYyMzVIMHoiLz48ZWxsaXBzZSBjeD0iMjY3IiBjeT0iMTIyIiByeD0iMjY2IiByeT0iMTYwIiBmaWxsPSJ1cmwoI2hhbG8pIi8+PHBhdGggZmlsbD0idXJsKCNzdGFycykiIGQ9Ik0wIDBoNzQwdjIzNUgweiIgb3BhY2l0eT0iLjg2Ii8+CjxnIHN0cm9rZT0iI2NiYjdkYSIgc3Ryb2tlLXdpZHRoPSIuNjUiIG9wYWNpdHk9Ii4yNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTE4IDI2NCAxMjYpIj48ZWxsaXBzZSBjeD0iMjY0IiBjeT0iMTI2IiByeD0iMjUyIiByeT0iODgiLz48ZWxsaXBzZSBjeD0iMjY0IiBjeT0iMTI2IiByeD0iMjgwIiByeT0iMTAwIiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48ZWxsaXBzZSBjeD0iMjY0IiBjeT0iMTI2IiByeD0iMzU0IiByeT0iMTI3Ii8+PC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTkgMjY0IDEyNikiIHN0cm9rZT0idXJsKCNyaWJib24pIj48ZWxsaXBzZSBjeD0iMjY0IiBjeT0iMTI2IiByeD0iMTU2IiByeT0iMjQiIHN0cm9rZS13aWR0aD0iNiIgb3BhY2l0eT0iLjc1Ii8+PGVsbGlwc2UgY3g9IjI2NCIgY3k9IjEyNiIgcng9IjE2MyIgcnk9IjI4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxlbGxpcHNlIGN4PSIyNjQiIGN5PSIxMjYiIHJ4PSIxNDciIHJ5PSIyMSIgc3Ryb2tlLXdpZHRoPSIyLjIiIG9wYWNpdHk9Ii42NSIvPjwvZz4KPGNpcmNsZSBjeD0iMjY0IiBjeT0iMTI2IiByPSI3NyIgZmlsbD0idXJsKCNtb29uKSIvPgo8ZyBjbGlwLXBhdGg9InVybCgjZGlzYykiPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xOCAyNjQgMTI2KSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPHBhdGggZD0iTTE0NSA2NHE1OSAxNSAxMDcgNnQxMjYtM00xNTIgNzZxNTEgMTMgMTAwIDZ0MTAwLTMiIHN0cm9rZT0iI2Y0ZDdiZCIgc3Ryb2tlLXdpZHRoPSI0IiBvcGFjaXR5PSIuMzIiLz4KPHBhdGggZD0iTTE0OCA5NHEzMy05IDc3IDN0NzMgNSA3NS0yIiBzdHJva2U9IiNmNGNjYjIiIHN0cm9rZS13aWR0aD0iMTEiIG9wYWNpdHk9Ii40OCIvPgo8cGF0aCBkPSJNMTYwIDExMHEzNi01IDc2IDd0ODYgMiA0OSA1TTE1MyAxMTlxMzEtNSA3NyA4dDgwIDIgNTEgNCIgc3Ryb2tlPSIjYTU3YzkyIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii42Ii8+CjxwYXRoIGQ9Ik0xNTkgMTM5cTMyLTYgNzEgN3Q3MCA2IDc1IDAiIHN0cm9rZT0iI2VjYzNhZiIgc3Ryb2tlLXdpZHRoPSI5IiBvcGFjaXR5PSIuNDYiLz4KPHBhdGggZD0iTTE1MyAxNjBxMzMtNCA2OCA1dDczIDkgNzUtMk0xNTggMTc5cTQxLTcgNzYgM3Q3MyA3IDU2LTEiIHN0cm9rZT0iIzc2NWU4NCIgc3Ryb2tlLXdpZHRoPSI1IiBvcGFjaXR5PSIuNDciLz4KPHBhdGggZD0iTTE3NSA4NXE0NiAxMSA2NyA4dDM3IDAgNTIgME0xNTggMTM1cTQzLTUgNzYgNnQ4NSA0IDUyIDBNMTY3IDE1N3E0Mi00IDcxIDd0NjggNiA1NS0yIiBzdHJva2U9IiNmZmUxYmEiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuNzIiLz48L2c+PHBhdGggZmlsbD0idXJsKCNwcmludCkiIGQ9Ik0xNzUgNDRoMTcwdjE2NkgxNzV6Ii8+PC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTkgMjY0IDEyNikiIHN0cm9rZT0idXJsKCNyaWJib24pIj48cGF0aCBkPSJNMTA4IDEyNmExNTYgMjQgMCAwIDAgMzEyIDAiIHN0cm9rZS13aWR0aD0iNiIvPjxwYXRoIGQ9Ik0xMDEgMTI2YTE2MyAyOCAwIDAgMCAzMjYgMCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTE3IDEyNmExNDcgMjEgMCAwIDAgMjk0IDAiIHN0cm9rZS13aWR0aD0iMi4yIi8+PC9nPgo8ZyBmaWxsPSIjZmZlMmM0Ij48cGF0aCBkPSJtODAgNDggMS44IDYuM0w4OCA1NmwtNi4yIDEuNkw4MCA2NGwtMS44LTYuNEw3MiA1Nmw2LjItMS43eiIvPjxwYXRoIGQ9Im00MzMgMTM5IDEgMy44IDQgMS4yLTQgMS4yLTEgMy44LTEuMS0zLjgtNC0xLjIgNC0xLjJ6Ii8+PGNpcmNsZSBjeD0iNDU4IiBjeT0iNDgiIHI9IjIuNSIvPjxjaXJjbGUgY3g9IjEzMCIgY3k9IjE5NSIgcj0iMS45Ii8+PC9nPgo8ZyBzdHJva2U9IiNjOWI3Y2MiIHN0cm9rZS13aWR0aD0iLjg1IiBvcGFjaXR5PSIuNyI+PHBhdGggZD0iTTM0NiA2NGwyNy0yOWgzOSIvPjxjaXJjbGUgY3g9IjM0NSIgY3k9IjY1IiByPSIyLjIiLz48cGF0aCBkPSJNMTcwIDE2NmwtMjIgMzJoLTM4IiBzdHJva2UtZGFzaGFycmF5PSIyIDMiLz48L2c+Cjwvc3ZnPgo=" class="space-art" alt="">
+        <div class="hero-copy"><span class="eyebrow hero-tag" lang="en"><i></i> ORBITAL STUDIO</span><h1 id="hero-title">اتاق تمرکز<span>.</span></h1><p>یک کار انتخاب کن؛ این چند دقیقه فقط برای همونه.</p></div>
+        <span class="hero-coords" aria-hidden="true">FIG 01　/　LUNAR ORBIT</span>
+      </section>
+      <div class="dashboard">
+        <section class="card timer-card" aria-labelledby="timer-title">
+          <div class="card-head"><div class="title-group"><i class="heading-icon" data-icon="timer"></i><h2 id="timer-title">زمان‌سنج</h2></div><span class="eyebrow">TIMER / 01</span></div>
+          <div class="modes" role="group" aria-label="نوع جلسه"><button type="button" data-mode="focus" aria-pressed="true">تمرکز</button><button type="button" data-mode="short" aria-pressed="false">استراحت کوتاه</button><button type="button" data-mode="long" aria-pressed="false">استراحت بلند</button></div>
+          <div class="dial">
+            <svg viewBox="0 0 260 260" aria-hidden="true"><defs><linearGradient id="ring-color" x1="0" x2="1" y1="0" y2="1"><stop stop-color="var(--ring1)"/><stop offset="1" stop-color="var(--ring2)"/></linearGradient></defs><g id="ticks"></g><circle cx="130" cy="130" r="107" fill="none" stroke="#353041" stroke-width="6"/><circle id="ring" cx="130" cy="130" r="107" fill="none" stroke="url(#ring-color)" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 130 130)"/><circle id="pin" cx="130" cy="23" r="4.8" fill="#fff6ff" stroke="var(--ring1)" stroke-width="2"/></svg>
+            <div class="dial-copy"><span class="eyebrow" id="dial-kicker">FOCUS TIME</span><strong role="timer" aria-live="off" aria-label="زمان باقی‌مانده" id="clock" dir="ltr">25:00</strong><span class="phase-state"><i></i><span id="phase-state">آماده‌ی شروع</span></span></div>
+          </div>
+          <div class="controls"><button class="primary" id="toggle" type="button"><i id="toggle-icon" data-icon="play"></i><span id="toggle-text">شروع تمرکز</span></button><button class="icon-button" id="reset" type="button" aria-label="بازنشانی زمان‌سنج" title="بازنشانی زمان‌سنج"><i data-icon="reset"></i></button></div>
+          <p id="focus-caption" class="focus-caption"></p>
+          <div class="cycle"><span><i data-icon="orbit"></i>چرخه‌ی تمرکز</span><div class="cycle-right"><b id="cycle-label"></b><span class="cycle-dots" id="cycle-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
+        </section>
+        <div class="side">
+          <section class="card tasks-card" aria-labelledby="tasks-title">
+            <div class="card-head"><div class="title-group"><i class="heading-icon" data-icon="list"></i><h2 id="tasks-title">صف کارها</h2></div><span class="eyebrow">QUEUE / 02</span></div>
+            <form id="task-form" class="task-entry"><input id="task-input" aria-label="عنوان کار جدید" placeholder="روی چه کاری تمرکز می‌کنی؟" maxlength="100" autocomplete="off" required><button type="submit" class="add" aria-label="افزودن کار" title="افزودن کار"><i data-icon="plus"></i></button></form>
+            <div id="queue-empty"><div class="empty-graphic" aria-hidden="true"><i data-icon="orbit"></i></div><div><b>مدارت هنوز خالیه</b><p>اولین کارت رو بنویس و به صف اضافه کن.</p></div></div>
+            <ul id="task-list" aria-label="فهرست کارها"></ul>
+          </section>
+          <section class="card stats-card" aria-labelledby="stats-title">
+            <div class="card-head"><div class="title-group"><i class="heading-icon" data-icon="chart"></i><h2 id="stats-title">امروز در یک نگاه</h2></div><span class="eyebrow">LOG / 03</span></div>
+            <div class="stat-numbers"><div><strong id="stat-sessions">۰</strong><span>دور کامل</span></div><div><strong id="stat-minutes">۰</strong><span>دقیقه تمرکز</span></div></div>
+            <div class="goal-label"><span><i data-icon="flag"></i>هدف روزانه</span><b id="goal-text"></b></div><div class="goal-track" id="goal-track" role="progressbar" aria-label="هدف روزانه" aria-valuemin="0"><i></i></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer><span><i class="foot-dot"></i> <span id="storage-status">ذخیره روی همین دستگاه</span></span><span class="eyebrow">MADAR　/　FOCUS STUDIO</span></footer>
+  </div>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <div class="card-head"><div class="title-group"><i class="heading-icon" data-icon="sliders"></i><h2 id="settings-title">تنظیمات مدار</h2></div><button id="settings-close" class="icon-button" type="button" aria-label="بستن تنظیمات"><i data-icon="close"></i></button></div>
+      <p class="form-note">زمان‌ها بر حسب دقیقه‌اند. تغییر مدت برای دور بعدی اعمال می‌شود، مگر اینکه دور هنوز شروع نشده باشد.</p>
+      <div class="settings-grid"><label>تمرکز<input id="set-focus" type="number" min="1" max="180" required inputmode="numeric"></label><label>استراحت کوتاه<input id="set-short" type="number" min="1" max="60" required inputmode="numeric"></label><label>استراحت بلند<input id="set-long" type="number" min="1" max="120" required inputmode="numeric"></label><label>هدف روزانه (دور)<input id="set-goal" type="number" min="1" max="24" required inputmode="numeric"></label></div>
+      <label class="sound-setting"><span><i data-icon="sound"></i> زنگ پایان دور</span><input id="set-sound" type="checkbox" role="switch"></label><button class="primary wide" type="submit">ذخیره‌ی تنظیمات</button>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title"><div class="card-head"><h2 id="confirm-title">این دور از اول شروع شود؟</h2></div><p class="form-note">زمان سپری‌شده‌ی این دور در آمار دورهای کامل ثبت نمی‌شود.</p><div class="confirm-actions"><button id="keep" type="button" class="primary">نگه‌داشتن دور</button><button id="discard" type="button" class="secondary">شروع از اول</button></div></dialog>
+  <div id="notice" role="status"></div>
+  <script>
+"use strict";
+const MadarClock = (() => {
+  const defaults = Object.freeze({focus:25, short:5, long:15, goal:4, sound:true});
+  const phases = ['focus','short','long'];
+  const key = 'madar.focus.v1';
+  function dayKey(time) {
+    const date = new Date(time);
+    return [date.getFullYear(),date.getMonth()+1,date.getDate()].join('-');
+  }
+  function freshTimer(settings,phase) {
+    const duration = settings[phase]*60000;
+    return {phase,status:'ready',duration,remaining:duration,endsAt:null};
+  }
+  function create() {
+    return {settings:{...defaults}, timer:freshTimer(defaults,'focus'), completed:0, days:{}, tasks:[], activeId:null};
+  }
+  function restore(raw) {
+    const state = create();
+    if (!raw) return state;
+    try {
+      const data = JSON.parse(raw);
+      for (const [name,max] of Object.entries({focus:180, short:60, long:120, goal:24})) {
+        const value = data.settings?.[name];
+        if (Number.isInteger(value) && value>=1 && value<=max) state.settings[name]=value;
+      }
+      if (typeof data.settings?.sound==='boolean') state.settings.sound=data.settings.sound;
+      if (Number.isSafeInteger(data.completed) && data.completed>=0) state.completed=data.completed;
+      for (const [date,entry] of Object.entries(data.days||{})) {
+        if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(date) && Number.isInteger(entry?.count) && entry.count>=0 && Number.isFinite(entry.minutes) && entry.minutes>=0) state.days[date]=entry;
+      }
+      state.tasks=Array.isArray(data.tasks)?data.tasks.filter(task=>typeof task?.id==='string' && typeof task.title==='string' && typeof task.done==='boolean').map(task=>({...task,title:task.title.slice(0,100)})):[];
+      state.activeId=state.tasks.find(task=>task.id===data.activeId&&!task.done)?.id||null;
+      const timer=data.timer;
+      if (timer && phases.includes(timer.phase) && ['running','paused','ready'].includes(timer.status) && Number.isFinite(timer.duration) && timer.duration>=60000 && timer.duration<=10800000 && Number.isFinite(timer.remaining) && timer.remaining>=0 && timer.remaining<=timer.duration && (timer.status!=='running'||Number.isSafeInteger(timer.endsAt))) state.timer=timer;
+      else state.timer=freshTimer(state.settings,'focus');
+    } catch {}
+    return state;
+  }
+  function remaining(state,now) {
+    const timer=state.timer;
+    return timer.status==='running'?Math.min(timer.duration,Math.max(0,timer.endsAt-now)):timer.remaining;
+  }
+  function reset(state,phase=state.timer.phase) {
+    state.timer=freshTimer(state.settings,phase);
+  }
+  function finishIfDue(state,now) {
+    const timer=state.timer;
+    if (timer.status!=='running'||timer.endsAt>now) return null;
+    const finished=timer.phase;
+    if (finished==='focus') {
+      const date=dayKey(timer.endsAt);
+      const entry=state.days[date]||(state.days[date]={count:0,minutes:0});
+      entry.count++;
+      entry.minutes+=timer.duration/60000;
+      state.completed++;
+    }
+    reset(state,finished==='focus'?(state.completed%4===0?'long':'short'):'focus');
+    return finished;
+  }
+  function toggle(state,now) {
+    const timer=state.timer;
+    if (timer.status==='running') {
+      timer.remaining=remaining(state,now);
+      timer.endsAt=null;
+      timer.status='paused';
+    } else {
+      timer.endsAt=now+timer.remaining;
+      timer.status='running';
+    }
+  }
+  return {key,create,restore,dayKey,remaining,reset,finishIfDue,toggle};
+})();
+
+</script>
+  <script>
+"use strict";
+(() => {
+  const byId = id=>document.getElementById(id);
+  const fa = new Intl.NumberFormat('fa-IR');
+  const dateLabel = new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long'});
+  const clock = MadarClock;
+  const names = {focus:'تمرکز',short:'استراحت کوتاه',long:'استراحت بلند'};
+  const icons = {
+    planet:'<g transform="rotate(-29 12 12)"><circle cx="12" cy="12" r="6.6"/><ellipse cx="12" cy="12" rx="10.5" ry="3.1"/></g>',
+    orbit:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="5.5" transform="rotate(-35 12 12)"/><circle cx="18.8" cy="5.9" r="1.5" fill="currentColor"/>',
+    timer:'<circle cx="12" cy="14" r="7.5"/><path d="M10 2h4m-2 0v3m6 2 1.5-1.5M12 14l2.9-3.1"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3.5 10.5h17"/>',
+    sliders:'<path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>',
+    chart:'<path d="M4 19.5h16M6.5 16v-5m5.5 5V4m5.5 12V8"/>',
+    list:'<path d="m3 6 1.6 1.6L7.5 4.5M11 6h10M3 13l1.6 1.6 2.9-3.1M11 13h10M4 20h3m4 0h10"/>',
+    close:'<path d="m6 6 12 12M18 6 6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+    reset:'<path d="M4 5v5h5M4.8 9a8 8 0 1 1-.2 6"/>',
+    play:'<path d="M7 4.9c0-1 1.2-1.5 2-.9l11 7.1a1.1 1.1 0 0 1 0 1.8L9 20c-.8.6-2 .1-2-.9z" fill="currentColor" stroke="none"/>',
+    pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
+    flag:'<path d="M5 21V4c5-4 9 4 14 0v9c-5 4-9-4-14 0"/>',
+    sound:'<path d="M4 10h4l5-4v12l-5-4H4zM16 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/>',
+    box:'<rect x="4" y="4" width="16" height="16" rx="5"/>',
+    checked:'<rect x="4" y="4" width="16" height="16" rx="5"/><path d="m8 12 2.6 2.6 5.4-5.4"/>'
+  };
+  const svg = name=>'<svg class="ico" viewBox="0 0 24 24" focusable="false" aria-hidden="true">'+icons[name]+'</svg>';
+  document.querySelectorAll('[data-icon]').forEach(element=>{element.innerHTML=svg(element.dataset.icon)});
+  const marks=Array.from({length:60},(_,index)=>'<line x1="130" y1="5" x2="130" y2="'+(index%5===0?14:10)+'" transform="rotate('+index*6+' 130 130)" stroke="'+(index%5===0?'#b69bc9':'#60536c')+'" stroke-width="'+(index%5===0?1.6:1)+'"/>');
+  byId('ticks').innerHTML=marks.join('');
+  let state=clock.create(), noticeTimeout, audio, pendingAction=null, lastDisplay='', lastDay='';
+  let storageEnabled=true;
+  const storageFail=()=>{storageEnabled=false;byId('storage-status').textContent='ذخیره در این مرورگر در دسترس نیست'};
+  try { state=clock.restore(localStorage.getItem(clock.key)) } catch {storageFail()}
+  function save(){if(storageEnabled){try{localStorage.setItem(clock.key,JSON.stringify(state))}catch{storageFail()}}}
+  function notify(text){clearTimeout(noticeTimeout);byId('notice').textContent=text;noticeTimeout=setTimeout(()=>{byId('notice').textContent=''},4500)}
+  function unlockSound(){
+    if (!state.settings.sound) return;
+    try {const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audio||=new Audio();if(audio.state==='suspended')audio.resume().catch(()=>{})} catch {}
+  }
+  function ringBell(){
+    if(!state.settings.sound||audio?.state!=='running')return;
+    [523.25,659.25,783.99].forEach((pitch,index)=>{
+      const tone=audio.createOscillator(),gain=audio.createGain(),start=audio.currentTime+index*.17;
+      tone.frequency.value=pitch;gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.1,start+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+.8);
+      tone.connect(gain).connect(audio.destination);tone.start(start);tone.stop(start+.82);tone.onended=()=>{tone.disconnect();gain.disconnect()};
+    });
+  }
+  function paintTime(now=Date.now()){
+    const timer=state.timer, remaining=clock.remaining(state,now), seconds=Math.ceil(remaining/1000);
+    const display=[Math.floor(seconds/60),seconds%60].map(value=>String(value).padStart(2,'0')).join(':');
+    if(lastDisplay===display)return;
+    lastDisplay=display;byId('clock').textContent=display;
+    const progress=remaining/timer.duration;
+    byId('ring').setAttribute('stroke-dasharray',Math.max(0,100*progress)+' 100');
+    byId('pin').setAttribute('transform','rotate('+360*progress+' 130 130)');
+    document.title=timer.status==='ready'?'مدار | اتاق تمرکز':display+' · '+names[timer.phase]+' | مدار';
+  }
+  function paintTimer(){
+    const {phase,status}=state.timer;
+    document.body.dataset.phase=phase;document.body.dataset.running=String(status==='running');
+    for(const button of document.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode===phase);
+    byId('dial-kicker').textContent={focus:'FOCUS TIME',short:'SHORT BREAK',long:'LONG BREAK'}[phase];
+    byId('phase-state').textContent={ready:'آماده‌ی شروع',paused:'مکث',running:phase==='focus'?'در حال تمرکز':'در حال استراحت'}[status];
+    byId('toggle-text').textContent=status==='running'?'مکث':status==='paused'?'ادامه‌ی دور':'شروع '+(phase==='focus'?'تمرکز':'استراحت');
+    byId('toggle-icon').innerHTML=svg(status==='running'?'pause':'play');
+    const active=state.tasks.find(task=>task.id===state.activeId&&!task.done);
+    byId('focus-caption').textContent=phase==='focus'?(active?'کار این دور: '+active.title:'هر چهار دور تمرکز، یک استراحت بلند.'):'چشم از صفحه بردار و چند نفس آرام بکش.';
+    const onBreak=phase!=='focus', count=state.completed%4, filled=onBreak&&state.completed>0&&!count?4:count;
+    byId('cycle-label').textContent=fa.format(filled)+' از ۴ کامل';
+    Array.from(byId('cycle-dots').children).forEach((dot,index)=>{dot.className=index<filled?'filled':!onBreak&&index===filled?'current':''});
+    lastDisplay='';paintTime();
+  }
+  function paintStats(){
+    const now=Date.now(),today=clock.dayKey(now),entry=state.days[today]||{count:0,minutes:0};lastDay=today;
+    byId('date').textContent=dateLabel.format(now);
+    byId('stat-sessions').textContent=fa.format(entry.count);byId('stat-minutes').textContent=fa.format(entry.minutes);
+    const goal=state.settings.goal, progress=Math.min(entry.count,goal),track=byId('goal-track');
+    byId('goal-text').textContent=fa.format(entry.count)+' از '+fa.format(goal)+' دور';
+    track.setAttribute('aria-valuemax',goal);track.setAttribute('aria-valuenow',progress);track.firstElementChild.style.width=(progress/goal*100)+'%';
+  }
+  function taskButton(className,label,icon){
+    const element=document.createElement('button');element.type='button';element.className=className;
+    element.setAttribute('aria-label',label);element.title=label;if(icon)element.innerHTML=svg(icon);return element;
+  }
+  function paintTasks(){
+    const list=byId('task-list');list.replaceChildren();byId('queue-empty').hidden=state.tasks.length>0;
+    for(const task of [...state.tasks].sort((first,second)=>Number(first.done)-Number(second.done))){
+      const row=document.createElement('li');row.className='task-row';
+      const check=taskButton('task-check',(task.done?'بازگرداندن کار: ':'پایان کار: ')+task.title,task.done?'checked':'box');
+      check.setAttribute('aria-pressed',task.done);check.dataset.checkId=task.id;
+      check.onclick=()=>{
+        task.done=!task.done;
+        if(state.activeId===task.id&&task.done)state.activeId=state.tasks.find(item=>!item.done)?.id||null;
+        else if(!task.done&&!state.activeId)state.activeId=task.id;
+        changeTasks();Array.from(list.querySelectorAll('[data-check-id]')).find(button=>button.dataset.checkId===task.id)?.focus();
+      };
+      const choose=taskButton('task-choose','انتخاب کار: '+task.title);choose.textContent=task.title;choose.dir='auto';choose.disabled=task.done;choose.setAttribute('aria-pressed',state.activeId===task.id);
+      choose.onclick=()=>{state.activeId=task.id;changeTasks();notify('کار این دور انتخاب شد.')};
+      row.append(check,choose);
+      if(state.activeId===task.id){const active=document.createElement('span');active.className='task-label';active.textContent='این دور';row.append(active)}
+      if(task.done){const remove=taskButton('task-undo','حذف کار انجام‌شده: '+task.title,'close');remove.onclick=()=>{state.tasks=state.tasks.filter(item=>item.id!==task.id);changeTasks();byId('task-input').focus()};row.append(remove)}
+      list.append(row);
+    }
+  }
+  function changeTasks(){save();paintTasks();paintTimer()}
+  function tick(){
+    const now=Date.now(),finished=clock.finishIfDue(state,now);
+    if(finished){
+      if(byId('confirm').open){pendingAction=null;byId('confirm').close()}
+      save();paintTimer();paintStats();ringBell();
+      notify(finished==='focus'?'یک دور کامل شد؛ وقت '+names[state.timer.phase]+'ه.':'استراحت تمام شد؛ دور تمرکز آماده‌ست.');
+    }else paintTime(now);
+    if(clock.dayKey(now)!==lastDay)paintStats();
+    return !!finished;
+  }
+  function doToggle(){if(tick())return;unlockSound();clock.toggle(state,Date.now());save();paintTimer()}
+  byId('toggle').onclick=doToggle;
+  function requestReset(phase){
+    tick();
+    const apply=()=>{clock.reset(state,phase);save();paintTimer()};
+    if(state.timer.status==='ready'){apply();return}
+    pendingAction=apply;byId('confirm').showModal();byId('keep').focus();
+  }
+  document.querySelectorAll('[data-mode]').forEach(button=>{button.onclick=()=>{if(state.timer.phase!==button.dataset.mode)requestReset(button.dataset.mode)}});
+  byId('reset').onclick=()=>requestReset(state.timer.phase);
+  byId('keep').onclick=()=>byId('confirm').close();
+  byId('discard').onclick=()=>{const apply=pendingAction;byId('confirm').close();apply?.()};
+  byId('confirm').addEventListener('close',()=>{pendingAction=null});
+  byId('task-form').onsubmit=event=>{
+    event.preventDefault();const input=byId('task-input'),title=input.value.trim();
+    if(!title){input.value='';input.reportValidity();return}
+    const task={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9), title,done:false};
+    state.tasks.push(task);state.activeId||=task.id;input.value='';changeTasks();notify('کار به صف اضافه شد.');input.focus();
+  };
+  byId('settings-open').onclick=()=>{
+    for(const name of ['focus','short','long','goal'])byId('set-'+name).value=state.settings[name];
+    byId('set-sound').checked=state.settings.sound;byId('settings').showModal();byId('settings-close').focus();
+  };
+  byId('settings-close').onclick=()=>byId('settings').close();
+  byId('settings-form').onsubmit=event=>{
+    event.preventDefault();tick();
+    for(const name of ['focus','short','long','goal'])state.settings[name]=byId('set-'+name).valueAsNumber;
+    state.settings.sound=byId('set-sound').checked;if(state.settings.sound)unlockSound();
+    if(state.timer.status==='ready')clock.reset(state);
+    save();paintTimer();paintStats();byId('settings').close();notify('تنظیمات ذخیره شد.');
+  };
+  document.addEventListener('keydown',event=>{
+    if(event.code!=='Space'||event.repeat||event.altKey||event.ctrlKey||event.metaKey||document.querySelector('dialog[open]')||event.target.closest('button,input,textarea,[contenteditable]'))return;
+    event.preventDefault();doToggle();
+  });
+  window.addEventListener('storage',event=>{if(event.key===clock.key){state=clock.restore(event.newValue);paintTimer();paintTasks();paintStats();tick()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+  window.addEventListener('pageshow',tick);
+  paintTimer();paintTasks();paintStats();tick();setInterval(tick,250);
+})();
+
+</script>
+</body>
+</html>
