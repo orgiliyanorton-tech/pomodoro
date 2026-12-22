@@ -127,7 +127,16 @@
     const goal=state.settings.goal, progress=Math.min(entry.count,goal),track=byId('goal-track');
     byId('goal-text').textContent=fa.format(entry.count)+' از '+fa.format(goal)+' دور';
     track.setAttribute('aria-valuemax',goal);track.setAttribute('aria-valuenow',progress);track.firstElementChild.style.width=(progress/goal*100)+'%';
-    const days=Array.from({length:7},(_,index)=>{const date=new Date(now);date.setHours(12,0,0,0);const daysSinceSaturday=(date.getDay()+1)%7;date.setDate(date.getDate()-daysSinceSaturday+index);const key=clock.dayKey(date.getTime());return {date,key,count:date>new Date(now).setHours(23,59,59,999)?0:(state.days[key]?.count||0)}});
+    const weekStart=new Date(now);
+    weekStart.setHours(12,0,0,0);
+    weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+1)%7));
+    const days=Array.from({length:7},(_,index)=>{
+      const date=new Date(weekStart);
+      date.setDate(weekStart.getDate()+index);
+      const key=clock.dayKey(date.getTime());
+      const isFuture=date.getTime()>new Date(now).setHours(23,59,59,999);
+      return {date,key,count:isFuture?0:(state.days[key]?.count||0)};
+    });
     const peak=Math.max(1,...days.map(day=>day.count));
     const total=days.reduce((sum,day)=>sum+day.count,0);
     byId('history-total').textContent=fa.format(total)+' دور';
