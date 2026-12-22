@@ -1,5 +1,5 @@
 "use strict";
-const CACHE="madar-shell-v2";
+const CACHE="madar-shell-v3";
 const ASSETS=["./","./index.html","./assets/css/app.css","./js/clock.js","./js/sound.js","./js/app.js","./manifest.webmanifest","./assets/icon.svg"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
